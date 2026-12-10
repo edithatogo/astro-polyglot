@@ -8,7 +8,7 @@ allowBuilds:
   sharp: true
 
 catalog:
-  typescript: "^5.9.3"
+  typescript: "^7.0.0"
   vitest: "^5.0.0"
   tsup: "^9.0.0"
   fast-check: "^4.8.0"
