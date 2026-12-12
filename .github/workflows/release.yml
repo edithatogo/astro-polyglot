@@ -55,6 +55,6 @@ jobs:
       # Attach build provenance when a new version is published
       - name: Attest Build Provenance
         if: steps.changesets.outputs.published == 'true'
-        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
           subject-path: 'packages/astro-polyglot/dist/**'
