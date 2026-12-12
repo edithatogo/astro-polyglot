@@ -17,7 +17,7 @@ catalog:
   "@stryker-mutator/core": "^10.0.0"
   "@stryker-mutator/vitest-runner": "^10.0.0"
   "@types/node": "^26.0.0"
-  "size-limit": "^11.0.0"
+  "size-limit": "^14.0.0"
   "@changesets/cli": "^3.0.0"
   "@faker-js/faker": "^10.0.0"
   "@biomejs/biome": "^2.5.0"
