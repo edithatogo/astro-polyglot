@@ -40,6 +40,17 @@ pnpm test
 pnpm lint
 ```
 
+### TypeScript compiler tools
+
+The plugin uses the native TypeScript 7 compiler for `tsc` type checks through
+the `typescript-native` package alias. Its `typescript` development dependency
+aliases the official `@typescript/typescript6` compatibility package because
+tsup 9 still needs the JavaScript compiler API to bundle declarations. The
+compatibility package provides `tsc6`, so it does not replace the native `tsc`
+command. Keep these dependencies separate until the declaration builder supports
+the native compiler directly. Validate both `pnpm typecheck` and `pnpm build`
+when updating either compiler.
+
 ### Available Scripts
 
 | Script          | Description                                  |
