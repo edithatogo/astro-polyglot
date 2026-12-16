@@ -28,7 +28,7 @@
     "test:bench": "vitest bench tests/benches/ --reporter=verbose",
     "test:mutation": "stryker run stryker.config.json",
     "test:e2e": "playwright test",
-    "test:security": "echo 'Security checks: ensure no secrets in source' && grep -rni 'api[_-]key\\|secret\\|password\\|token\\|credential' --include='*.ts' --include='*.json' . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.stryker-tmp || echo '✓ No secrets found in source'",
+    "test:security": "echo 'Security checks: ensure no secrets in source' && grep -rni 'api[_-]key\\|secret\\|password\\|token\\|credential' --include='*.ts' --include='*.json' . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.stryker-tmp || echo '\u2713 No secrets found in source'",
     "test:all": "pnpm test && pnpm test:coverage && pnpm test:properties && pnpm test:fuzz",
     "test:ci": "pnpm test && pnpm test:properties --reporter=verbose && pnpm test:fuzz --reporter=verbose && pnpm test:coverage",
     "lint": "biome lint .",
@@ -58,7 +58,8 @@
     "fast-check": "catalog:",
     "size-limit": "catalog:",
     "tsup": "catalog:",
-    "typescript": "catalog:",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-native": "npm:typescript@^7.0.0",
     "vitest": "catalog:"
   },
   "peerDependencies": {
