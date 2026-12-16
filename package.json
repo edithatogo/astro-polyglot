@@ -24,6 +24,7 @@
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@size-limit/file": "^11.2.0",
+    "@typescript/typescript6": "6.0.2",
     "typescript": "catalog:"
   }
 }
