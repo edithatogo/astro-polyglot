@@ -40,7 +40,7 @@
     "generate:conformance": "node scripts/generate-conformance.mjs",
     "register:handler": "node scripts/register-handler.mjs",
     "badges:maturity": "node scripts/generate-maturity-badges.mjs",
-    "size": "size-limit",
+    "size": "size-limit --config ../../size-limit.json",
     "prepublish": "pnpm build",
     "release": "changeset publish"
   },
@@ -63,7 +63,7 @@
   },
   "peerDependencies": {
     "@astrojs/starlight": ">=0.39.0",
-    "astro": ">=6.0.0",
+    "astro": ">=7.0.0",
     "typedoc": ">=0.28.0",
     "typedoc-plugin-markdown": ">=4.6.0"
   },

@@ -8,7 +8,11 @@
  * @module tests/benches/mdx-generator.bench
  */
 
-import { beforeAll, bench, describe } from "vitest";
+import { beforeAll, describe, test } from "vitest";
+// NOTE (vitest 5): `bench` is no longer a top-level export of "vitest" and
+// is not a global either. It is a test-context fixture, destructured from
+// the test callback ({ bench }), and each registration must be .run() or
+// passed to bench.compare(). See https://vitest.dev/guide/benchmarking
 import type { ASTFunction, ASTModule } from "../../core/mdx-generator";
 import { transformToMDX } from "../../core/mdx-generator";
 
@@ -72,27 +76,29 @@ beforeAll(() => {
 // ─── Benchmarks ─────────────────────────────────────────────────────
 
 describe("transformToMDX", () => {
-  bench("small (3 modules, 2 classes/fns each)", () => {
-    transformToMDX(smallFixtures, {
-      outputDir: "api/python",
-      language: "python",
-      pagination: false,
-    });
-  });
-
-  bench("medium (10 modules, 5 classes/fns each)", () => {
-    transformToMDX(mediumFixtures, {
-      outputDir: "api/python",
-      language: "python",
-      pagination: false,
-    });
-  });
-
-  bench("large (50 modules, 10 classes/fns each)", () => {
-    transformToMDX(largeFixtures, {
-      outputDir: "api/python",
-      language: "python",
-      pagination: false,
-    });
+  test("benchmarks", async ({ bench }) => {
+    await bench.compare(
+      bench("small (3 modules, 2 classes/fns each)", () => {
+        transformToMDX(smallFixtures, {
+          outputDir: "api/python",
+          language: "python",
+          pagination: false,
+        });
+      }),
+      bench("medium (10 modules, 5 classes/fns each)", () => {
+        transformToMDX(mediumFixtures, {
+          outputDir: "api/python",
+          language: "python",
+          pagination: false,
+        });
+      }),
+      bench("large (50 modules, 10 classes/fns each)", () => {
+        transformToMDX(largeFixtures, {
+          outputDir: "api/python",
+          language: "python",
+          pagination: false,
+        });
+      }),
+    );
   });
 });
