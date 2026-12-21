@@ -3,9 +3,11 @@
 ## Fulfills: REQ-CORE-001
 
 ## Objective
+
 Initialize the GitHub repository with SOTA configuration: .gitignore, LICENSE, README, CODEOWNERS, issue templates, security policy, renovate, pre-commit hooks, changesets, and branch protection rules.
 
 ## Acceptance Criteria
+
 1. `.gitignore` excludes node_modules, dist, .DS_Store, .env, coverage
 2. `LICENSE` — MIT
 3. `README.md` — badge bar, npm installation, one-line usage, links to docs
@@ -20,4 +22,5 @@ Initialize the GitHub repository with SOTA configuration: .gitignore, LICENSE, R
 12. `pre-commit-config.yaml` — commit hooks
 
 ## Dependencies
+
 - None (this is the root track)

@@ -21,6 +21,7 @@ Please include the following details in your report:
 ### Scope
 
 This policy covers:
+
 - The `astro-polyglot` npm package and its published releases.
 - The `astro-polyglot` GitHub repository and its source code.
 
@@ -31,4 +32,3 @@ This policy covers:
 - Theoretical vulnerabilities without a practical exploit.
 
 We do not currently support PGP-encrypted reports. Please report via GitHub Issues.
-

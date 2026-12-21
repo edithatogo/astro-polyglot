@@ -96,7 +96,12 @@ if (linterConfig) {
   const hasBiome = fex("biome.json");
   const lintCmd = hasBiome ? "pnpm lint 2>&1 || true" : "npx eslint . --max-warnings=0 2>&1 || true";
   const es = run(lintCmd);
-  check(hasBiome ? "CQ-02: Biome compliance" : "CQ-02: ESLint zero warnings", "Code Quality", es.ok, es.ok ? "passed" : "warnings");
+  check(
+    hasBiome ? "CQ-02: Biome compliance" : "CQ-02: ESLint zero warnings",
+    "Code Quality",
+    es.ok,
+    es.ok ? "passed" : "warnings",
+  );
 } else {
   check("CQ-02: Linter config", "Code Quality", false, "missing");
 }

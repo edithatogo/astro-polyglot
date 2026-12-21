@@ -41,7 +41,7 @@ export async function generate(options: HandlerOptions): Promise<MDXOutput> {
     const result = await someAsyncWork(options);
     return transform(result);
   } catch (error) {
-    throw new PluginError('Generation failed', { cause: error });
+    throw new PluginError("Generation failed", { cause: error });
   }
 }
 
@@ -65,7 +65,7 @@ export interface Handler {
   generate(options: HandlerOptions): Promise<MDXOutput>;
 }
 
-export type Language = 'python' | 'typescript' | 'rust';
+export type Language = "python" | "typescript" | "rust";
 
 // ❌ Wrong
 export type Handler = {
@@ -81,7 +81,7 @@ export type Handler = {
 - Use `@example` where helpful for usage patterns
 - Use `@internal` for non-public items (TypeScript will enforce)
 
-```typescript
+````typescript
 /**
  * Generates MDX documentation pages from source code AST output.
  *
@@ -97,7 +97,7 @@ export type Handler = {
  * ```
  */
 export async function generate(options: GenerateOptions): Promise<MDXPage[]> { ... }
-```
+````
 
 ## Formatting & Indentation
 
@@ -110,9 +110,9 @@ export async function generate(options: GenerateOptions): Promise<MDXPage[]> { .
 
 ```typescript
 // ✅ Correct
-import { Handler, HandlerOptions, Language } from './types.js';
+import { Handler, HandlerOptions, Language } from "./types.js";
 
-const name: Language = 'python';
+const name: Language = "python";
 
 // ❌ Wrong
 const name = "python";
@@ -137,14 +137,14 @@ const name = "python";
 export class PluginError extends Error {
   constructor(message: string, options?: { cause?: unknown }) {
     super(message, options);
-    this.name = 'PluginError';
+    this.name = "PluginError";
   }
 }
 
-throw new PluginError('Handler not found for language: julia', { cause: configError });
+throw new PluginError("Handler not found for language: julia", { cause: configError });
 
 // ❌ Wrong
-throw new Error('Handler failed');
+throw new Error("Handler failed");
 ```
 
 ## Testing
@@ -155,14 +155,14 @@ throw new Error('Handler failed');
 - Use `vi.fn()` and `vi.spyOn()` for mocks — no separate mock factories
 
 ```typescript
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi } from "vitest";
 
-describe('Router', () => {
-  it('dispatches to correct handler by language', async () => {
-    const handler = { name: 'python', generate: vi.fn() };
+describe("Router", () => {
+  it("dispatches to correct handler by language", async () => {
+    const handler = { name: "python", generate: vi.fn() };
     const router = new Router();
-    router.register('python', handler);
-    await router.dispatch('python', { entryPoints: ['mymod'] });
+    router.register("python", handler);
+    await router.dispatch("python", { entryPoints: ["mymod"] });
     expect(handler.generate).toHaveBeenCalledTimes(1);
   });
 });

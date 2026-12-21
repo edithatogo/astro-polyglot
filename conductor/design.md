@@ -328,13 +328,13 @@ graph LR
 
 ## Cross-Reference Index
 
-| Design Node | Description | Related REQ IDs | Related Tracks |
-|-------------|-------------|-----------------|----------------|
-| DGN-CORE-001 | Plugin Architecture Overview | REQ-CORE-001,002,003,006 | TRK-core_router_plugin |
-| DGN-CORE-002 | Handler Dispatch Flow | REQ-CORE-003,004,009,010,011 | TRK-core_router_plugin, TRK-handler_* |
-| DGN-MDX-001 | MDX Generator Internal | REQ-CORE-004,005 | TRK-core_mdx_generator |
-| DGN-REPO-001 | Package Structure | REQ-CORE-001 | TRK-plugin_scaffold |
-| DGN-CI-001 | CI/CD Pipeline | REQ-CI-001..007 | TRK-ci_cd |
-| DGN-CONTRACT-001 | Handler Interface Contract | REQ-HDL-001,002,003 | TRK-tests |
-| DGN-LATER-001 | Future Central Landing Page | REQ-MIG-001..008 | TRK-migrate_* |
-| DGN-MIG-001 | Migration Dependencies | REQ-MIG-001..008, REQ-SOTA-005,006 | TRK-migrate_*, TRK-sota_contract_review |
+| Design Node      | Description                  | Related REQ IDs                    | Related Tracks                          |
+| ---------------- | ---------------------------- | ---------------------------------- | --------------------------------------- |
+| DGN-CORE-001     | Plugin Architecture Overview | REQ-CORE-001,002,003,006           | TRK-core_router_plugin                  |
+| DGN-CORE-002     | Handler Dispatch Flow        | REQ-CORE-003,004,009,010,011       | TRK-core_router_plugin, TRK-handler_*   |
+| DGN-MDX-001      | MDX Generator Internal       | REQ-CORE-004,005                   | TRK-core_mdx_generator                  |
+| DGN-REPO-001     | Package Structure            | REQ-CORE-001                       | TRK-plugin_scaffold                     |
+| DGN-CI-001       | CI/CD Pipeline               | REQ-CI-001..007                    | TRK-ci_cd                               |
+| DGN-CONTRACT-001 | Handler Interface Contract   | REQ-HDL-001,002,003                | TRK-tests                               |
+| DGN-LATER-001    | Future Central Landing Page  | REQ-MIG-001..008                   | TRK-migrate_*                           |
+| DGN-MIG-001      | Migration Dependencies       | REQ-MIG-001..008, REQ-SOTA-005,006 | TRK-migrate_*, TRK-sota_contract_review |

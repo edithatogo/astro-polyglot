@@ -1,12 +1,15 @@
 # Product Definition
 
 ## Vision
+
 Eliminate the polyglot documentation gap in the Starlight/Astro ecosystem by providing a single plugin that generates native MDX API documentation from any programming language's source code and docstrings.
 
 ## Mission
+
 Make Starlight the first documentation framework that natively supports every major programming language out of the box — install one plugin, configure languages, get beautiful MDX API docs with zero additional tooling.
 
 ## Target Users
+
 - **Polyglot Library Maintainers**: Projects with bindings in Python, TypeScript, Rust, R, Julia, C#, Go — one docs platform for all
 - **Open Source Package Authors**: Want Starlight docs but blocked by lack of Python/R/Java docstring support
 - **Enterprise Multi-Language Teams**: Docs consistency across services written in different languages
@@ -16,6 +19,7 @@ Make Starlight the first documentation framework that natively supports every ma
 ## Core Capabilities
 
 ### Phase 1 (this cycle)
+
 - **Python handler**: Griffe-based docstring extraction → MDX
 - **TypeScript handler**: TypeDoc integration (reuses `starlight-typedoc` internals)
 - **Rust handler**: rustdoc JSON → MDX
@@ -28,12 +32,15 @@ Make Starlight the first documentation framework that natively supports every ma
 - **Self-hosted docs**: Dogfood the plugin on its own TypeScript source
 
 ### Phase 2 (planned)
+
 - Java, Kotlin, C, C++, Swift, Scala, Ruby, Dart, PHP, Elixir handlers
 
 ### Phase 3 (planned)
+
 - Stata, SAS, MATLAB, Fortran, Zig, Haskell, Lua, Perl, Groovy, Objective-C, Erlang, Clojure, SQL, Pascal, Ada, VHDL, Verilog handlers
 
 ## Architecture
+
 - **Plugin-first**: Standard Starlight plugin using `config:setup` hook
 - **Router dispatch**: `Language enum → Handler` at build time
 - **Subprocess isolation**: Each non-JS handler spawns its language's toolchain in a subprocess
@@ -41,7 +48,8 @@ Make Starlight the first documentation framework that natively supports every ma
 - **Build cache**: Skip re-generation when source files haven't changed
 
 ## Non-Functional Requirements
-- >90% test coverage across all handlers
+
+- > 90% test coverage across all handlers
 - npm bundle <50KB (core plugin)
 - Subprocess timeout: 60s default, configurable
 - Cache hit: <1s, cache miss: <15s per language (typical)

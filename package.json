@@ -8,7 +8,7 @@
     "node": ">=22.12.0",
     "pnpm": ">=10.32.1"
   },
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "build": "pnpm --filter astro-polyglot build",
     "dev": "pnpm --filter astro-polyglot dev",
@@ -22,7 +22,8 @@
     "docs:preview": "pnpm --filter astro-polyglot-docs preview"
   },
   "devDependencies": {
-    "typescript": "catalog:",
-    "@biomejs/biome": "catalog:"
+    "@biomejs/biome": "catalog:",
+    "@size-limit/file": "^14.0.0",
+    "typescript": "catalog:"
   }
 }

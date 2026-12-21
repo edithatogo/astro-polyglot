@@ -1,4 +1,5 @@
 ---
+
 name: New Handler
 about: Add a new language handler to astro-polyglot
 title: 'feat: <language> handler'
