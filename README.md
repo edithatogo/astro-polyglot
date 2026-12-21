@@ -44,29 +44,28 @@ export default defineConfig({
 
 That's it. Run `astro dev` or `astro build` and the plugin will generate documentation pages under `src/content/docs/api/python/` and `src/content/docs/api/typescript/`, automatically injected into your Starlight sidebar.
 
-
 ## Supported Languages
 
-| Language     | Status       | Doc Standard                      | Toolchain                   | Requires                                                |
-|--------------|--------------|-----------------------------------|-----------------------------|---------------------------------------------------------|
-| Python       | ✅ Implemented | Google, NumPy, Sphinx reST        | Griffe                    | Python 3.11+ `pip install griffe`                       |
-| TypeScript   | ✅ Implemented | JSDoc                             | TypeDoc                  | `npm install typedoc typedoc-plugin-markdown`           |
-| Rust         | ✅ Implemented | Rustdoc CommonMark                | rustdoc JSON             | Rust nightly `cargo +nightly rustdoc`                   |
-| Go           | ✅ Implemented | Go comments                       | gomarkdoc                | `go install github.com/princjef/gomarkdoc`              |
-| Java         | ✅ Implemented | Javadoc                           | javadoc-json             | JDK 11+                                                  |
-| Kotlin       | ✅ Implemented | KDoc                              | Dokka                    | Kotlin compiler + Dokka CLI                             |
-| C# (.NET)    | ✅ Implemented | .NET XML doc                      | .NET SDK                | .NET SDK                                                |
-| C++          | ✅ Implemented | Doxygen (Javadoc + QT style)      | Doxygen XML              | Doxygen                                                 |
-| Swift        | ✅ Implemented | DocC                              | DocC                     | Swift 5.9+ with DocC                                    |
-| Julia        | ✅ Implemented | Base.Docs                         | Base.Docs                | Julia runtime                                           |
-| R            | ✅ Implemented | roxygen2                          | roxygen2 / Rscript       | R runtime + roxygen2                                    |
-| Scala        | ✅ Implemented | Scaladoc                          | Scaladoc                 | Scala compiler                                          |
-| Ruby         | ✅ Implemented | YARD                              | YARD                     | Ruby runtime + `gem install yard`                       |
-| Dart         | ✅ Implemented | dartdoc                           | dartdoc                  | Dart SDK                                                |
-| PHP          | ✅ Implemented | PHPDoc                            | phpDocumentor            | PHP 8.1+ `composer require phpdocumentor`              |
-| Elixir       | ✅ Implemented | ExDoc                             | ExDoc                    | Elixir runtime + ExDoc                                  |
-| Stata        | ✅ Implemented | .sthlp help system                | Stata CLI                | Stata (MP/SE) 17+                                       |
-| SAS          | ✅ Implemented | SAS macro comments                | SAS CLI                  | SAS 9.4+                                                |
+| Language   | Status         | Doc Standard                 | Toolchain          | Requires                                      |
+| ---------- | -------------- | ---------------------------- | ------------------ | --------------------------------------------- |
+| Python     | ✅ Implemented | Google, NumPy, Sphinx reST   | Griffe             | Python 3.11+ `pip install griffe`             |
+| TypeScript | ✅ Implemented | JSDoc                        | TypeDoc            | `npm install typedoc typedoc-plugin-markdown` |
+| Rust       | ✅ Implemented | Rustdoc CommonMark           | rustdoc JSON       | Rust nightly `cargo +nightly rustdoc`         |
+| Go         | ✅ Implemented | Go comments                  | gomarkdoc          | `go install github.com/princjef/gomarkdoc`    |
+| Java       | ✅ Implemented | Javadoc                      | javadoc-json       | JDK 11+                                       |
+| Kotlin     | ✅ Implemented | KDoc                         | Dokka              | Kotlin compiler + Dokka CLI                   |
+| C# (.NET)  | ✅ Implemented | .NET XML doc                 | .NET SDK           | .NET SDK                                      |
+| C++        | ✅ Implemented | Doxygen (Javadoc + QT style) | Doxygen XML        | Doxygen                                       |
+| Swift      | ✅ Implemented | DocC                         | DocC               | Swift 5.9+ with DocC                          |
+| Julia      | ✅ Implemented | Base.Docs                    | Base.Docs          | Julia runtime                                 |
+| R          | ✅ Implemented | roxygen2                     | roxygen2 / Rscript | R runtime + roxygen2                          |
+| Scala      | ✅ Implemented | Scaladoc                     | Scaladoc           | Scala compiler                                |
+| Ruby       | ✅ Implemented | YARD                         | YARD               | Ruby runtime + `gem install yard`             |
+| Dart       | ✅ Implemented | dartdoc                      | dartdoc            | Dart SDK                                      |
+| PHP        | ✅ Implemented | PHPDoc                       | phpDocumentor      | PHP 8.1+ `composer require phpdocumentor`     |
+| Elixir     | ✅ Implemented | ExDoc                        | ExDoc              | Elixir runtime + ExDoc                        |
+| Stata      | ✅ Implemented | .sthlp help system           | Stata CLI          | Stata (MP/SE) 17+                             |
+| SAS        | ✅ Implemented | SAS macro comments           | SAS CLI            | SAS 9.4+                                      |
 
 > All 18 language handlers are implemented, registered, and bundled with the package. Install required toolchains per language as needed.
 
@@ -74,11 +73,11 @@ That's it. Run `astro dev` or `astro build` and the plugin will generate documen
 
 Handlers progress through three maturity tiers:
 
-| Tier | Description | Languages |
-|------|-------------|-----------|
-| **Stable** | Production-ready, full test coverage, CI validated | Python, TypeScript, Rust, Go, C#, Java, Kotlin, R |
-| **Beta** | Feature-complete, partial edge-case coverage | C++, Swift, Julia, Scala, Ruby, Dart, PHP, Elixir |
-| **Experimental** | Proof-of-concept, limited testing | Stata, SAS |
+| Tier             | Description                                        | Languages                                         |
+| ---------------- | -------------------------------------------------- | ------------------------------------------------- |
+| **Stable**       | Production-ready, full test coverage, CI validated | Python, TypeScript, Rust, Go, C#, Java, Kotlin, R |
+| **Beta**         | Feature-complete, partial edge-case coverage       | C++, Swift, Julia, Scala, Ruby, Dart, PHP, Elixir |
+| **Experimental** | Proof-of-concept, limited testing                  | Stata, SAS                                        |
 
 See [packages/astro-polyglot/docs/handler-lifecycle.md](packages/astro-polyglot/docs/handler-lifecycle.md) for the full lifecycle process.
 
@@ -122,34 +121,34 @@ astro-polyglot uses a **handler-based plugin architecture**. Each programming la
 ```typescript
 interface PolyglotConfig {
   python?: {
-    entryPoints: string[];     // Python module paths or files
-    output?: string;           // Output subdirectory (default: "api/python")
-    pagination?: boolean;      // Include prev/next pagination
+    entryPoints: string[]; // Python module paths or files
+    output?: string; // Output subdirectory (default: "api/python")
+    pagination?: boolean; // Include prev/next pagination
   };
   typescript?: {
-    entryPoints: string[];     // TypeScript entry files
-    tsconfig?: string;         // Path to tsconfig.json
-    output?: string;           // Output subdirectory (default: "api/typescript")
+    entryPoints: string[]; // TypeScript entry files
+    tsconfig?: string; // Path to tsconfig.json
+    output?: string; // Output subdirectory (default: "api/typescript")
   };
   rust?: {
-    cratePath?: string;        // Path to Cargo.toml or crate directory
-    output?: string;           // Output subdirectory (default: "api/rust")
+    cratePath?: string; // Path to Cargo.toml or crate directory
+    output?: string; // Output subdirectory (default: "api/rust")
   };
   r?: {
-    modulePath?: string;       // Path to R package
-    output?: string;           // Output subdirectory (default: "api/r")
+    modulePath?: string; // Path to R package
+    output?: string; // Output subdirectory (default: "api/r")
   };
   julia?: {
-    projectPath?: string;      // Path to Julia project
-    output?: string;           // Output subdirectory (default: "api/julia")
+    projectPath?: string; // Path to Julia project
+    output?: string; // Output subdirectory (default: "api/julia")
   };
   csharp?: {
-    projectPath?: string;      // Path to .csproj or solution file
-    output?: string;           // Output subdirectory (default: "api/csharp")
+    projectPath?: string; // Path to .csproj or solution file
+    output?: string; // Output subdirectory (default: "api/csharp")
   };
   go?: {
-    entryPoints?: string[];    // Go package paths
-    output?: string;           // Output subdirectory (default: "api/go")
+    entryPoints?: string[]; // Go package paths
+    output?: string; // Output subdirectory (default: "api/go")
   };
 }
 ```

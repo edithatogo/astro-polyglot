@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: "https://registry.npmjs.org"
 
       - run: pnpm install --no-frozen-lockfile
 
@@ -57,4 +57,4 @@ jobs:
         if: steps.changesets.outputs.published == 'true'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
-          subject-path: 'packages/astro-polyglot/dist/**'
+          subject-path: "packages/astro-polyglot/dist/**"

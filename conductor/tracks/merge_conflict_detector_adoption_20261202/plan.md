@@ -25,24 +25,24 @@ authority. It does not resolve or rebase existing conflicting pull requests.
 ## Task and acceptance
 
 - [x] Inspect the current default revision
-  `1bfa2a1b5ddf1962a4cb22a05228a46e491a380c`, its actual Git tree
-  `796b275b3a01f6cfff63125d300461cdd2669bfa`, applicable contribution rules and
-  current open-PR file ownership. The caller path was absent and unclaimed.
+      `1bfa2a1b5ddf1962a4cb22a05228a46e491a380c`, its actual Git tree
+      `796b275b3a01f6cfff63125d300461cdd2669bfa`, applicable contribution rules and
+      current open-PR file ownership. The caller path was absent and unclaimed.
 - [x] Render the caller using the canonical renderer at the same immutable
-  standards revision. Keep existing workflows and package files unchanged.
+      standards revision. Keep existing workflows and package files unchanged.
 - [x] Complete static caller-boundary validation using Python 3.15.2 and
-  PyYAML 6.0.3: unique YAML keys, matching immutable pins, required events and
-  default branch, read-only permissions, no local steps or inherited secrets,
-  serialized concurrency, self-recursion exclusions and the shared source-only
-  checkout with a 12-minute timeout all passed.
+      PyYAML 6.0.3: unique YAML keys, matching immutable pins, required events and
+      default branch, read-only permissions, no local steps or inherited secrets,
+      serialized concurrency, self-recursion exclusions and the shared source-only
+      checkout with a 12-minute timeout all passed.
 - [ ] Commit this scoped task using the conventional `ci` prefix and attach
-  its task/evidence note with Git Notes, as required by `conductor/workflow.md`.
+      its task/evidence note with Git Notes, as required by `conductor/workflow.md`.
 - [ ] Publish a reviewable PR while central qualification is pending; observe
-  applicable native consumer checks on the actual head. Merge only after central
-  qualification and the applicable consumer gates pass.
+      applicable native consumer checks on the actual head. Merge only after central
+      qualification and the applicable consumer gates pass.
 - [ ] After normal integration, observe the receiving-main reconciliation
-  result and retain its source/run identity. Do not claim deployment from source
-  preparation or an unchanged renderer test alone.
+      result and retain its source/run identity. Do not claim deployment from source
+      preparation or an unchanged renderer test alone.
 
 The shared renderer and implementation have their own focused regression
 qualification. This consumer changes no TypeScript, package dependency or
@@ -64,7 +64,6 @@ not run locally for this additive workflow change. Local `actionlint` and
 `zizmor` were unavailable. Native consumer checks, integration and receiving-main
 verification remain pending. No existing track is marked complete or archived
 by this adoption.
-
 
 ## Current shared implementation — P8
 

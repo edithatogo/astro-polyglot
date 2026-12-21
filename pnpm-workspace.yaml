@@ -1,6 +1,6 @@
 packages:
-  - 'packages/*'
-  - 'docs/astro-site'
+  - "packages/*"
+  - "docs/astro-site"
 
 minimumReleaseAge: 0
 allowBuilds:

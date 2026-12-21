@@ -128,6 +128,7 @@ def main() -> None:
 
 - **All extraction scripts write structured JSON to stdout**
 - JSON schema must match what the TypeScript handler expects:
+
   ```json
   {
     "symbols": [
