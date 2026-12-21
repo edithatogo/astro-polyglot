@@ -1,9 +1,11 @@
 # Specification: Tooling Modernization (Biome, PNPM Catalogs, Rolldown)
 
 ## Overview
+
 Update the monorepo tooling configuration to utilize bleeding-edge ecosystem enhancements. Replace ESLint and Prettier with Biome, configure PNPM v10 Catalogs, and align build outputs for Rolldown compatibility.
 
 ## Requirements
+
 1. **PNPM Catalogs**:
    - Define shared dependencies in `pnpm-workspace.yaml`.
    - Update `package.json` files to use `catalog:`.

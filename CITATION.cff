@@ -3,7 +3,7 @@ message: If you use this work, please cite it using these metadata and identify 
   commit or release used.
 title: astro-polyglot
 authors:
-- family-names: Mordaunt
-  given-names: Dylan A.
+  - family-names: Mordaunt
+    given-names: Dylan A.
 repository-code: https://github.com/edithatogo/astro-polyglot
 url: https://github.com/edithatogo/astro-polyglot

@@ -1,9 +1,11 @@
 # Plan: infra_quality_20260626
 
 ## Execution Lifecycle
+
 Every task: implement → `git commit -m "type(area): description"` → `conductor-review` → apply fixes → `pnpm build && pnpm test` → verify CI green → `git push origin main` → next task
 
 ## Phase 1: Shared Utility Modules (parallel) ✅
+
 - [x] Create `core/doxygen-utils.ts` — Doxyfile generation + XML-to-AST transform
 - [x] Create `core/dotnet-xml-utils.ts` — .NET XML doc parsing + project detection
 - [x] Create `core/natural-docs-fallback.ts` — language-agnostic comment parser
@@ -11,6 +13,7 @@ Every task: implement → `git commit -m "type(area): description"` → `conduct
 - [x] REVIEW + CI + PUSH
 
 ## Phase 2: Architecture Improvements (parallel)
+
 - [x] Implement parallel handler execution (Promise.all with concurrency limit)
 - [x] Implement graceful error recovery (per-handler try/catch, failFast option)
 - [x] Implement content-hash caching layer at router level
@@ -19,6 +22,7 @@ Every task: implement → `git commit -m "type(area): description"` → `conduct
 - [x] REVIEW + CI + PUSH
 
 ## Phase 3: Handler Scaffold & Automation (parallel)
+
 - [x] Create `scripts/generate-handler.mjs` — handler scaffold generator
 - [x] Create `scripts/generate-conformance.mjs` — conformance test generator
 - [x] Create `scripts/register-handler.mjs` — auto-registration in router.ts
@@ -26,6 +30,7 @@ Every task: implement → `git commit -m "type(area): description"` → `conduct
 - [x] REVIEW + CI + PUSH
 
 ## Phase 4: CI/CD Pipeline Improvements
+
 - [x] Add `test:conformance` script to package.json (already existed)
 - [x] Add conformance CI gate to `.github/workflows/ci.yml` (already existed)
 - [x] Add benchmark tracking to CI (`pnpm bench`) — added bench job to ci.yml
@@ -35,6 +40,7 @@ Every task: implement → `git commit -m "type(area): description"` → `conduct
 - [x] REVIEW + CI + PUSH
 
 ## Phase 5: Code Quality & TypeScript Strictness
+
 - [x] Enable `noUncheckedIndexedAccess` in tsconfig (already enabled)
 - [x] Add `noUnusedLocals`, `noUnusedParameters` with error level — fixed 3 unused vars in csharp/python/sas
 - [x] Enforce per-handler coverage thresholds in vitest.config.ts (perFile: true)
@@ -43,6 +49,7 @@ Every task: implement → `git commit -m "type(area): description"` → `conduct
 - [x] REVIEW + CI + PUSH
 
 ## Phase 6: Repo Structure & Governance
+
 - [x] Reorganize handlers into tiered directory structure (docs/handler-lifecycle.md)
 - [x] Create `docs/adr/` directory with ADR template
 - [x] Create HANDLERS.md with ownership documentation
@@ -52,6 +59,7 @@ Every task: implement → `git commit -m "type(area): description"` → `conduct
 - [x] REVIEW + CI + PUSH
 
 ## Phase 7: Documentation & Final Integration
+
 - [x] Update README with handler lifecycle, ownership, maturity badges
 - [x] Update docs-site with architecture documentation (docs/adr/)
 - [x] Add Architecture Decision Records for key decisions (ADR-001, ADR-002, ADR-003)

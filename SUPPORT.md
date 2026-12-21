@@ -5,6 +5,7 @@ Thanks for using astro-polyglot! Here's how to get help.
 ## 📖 Documentation
 
 Check the [official documentation](https://astro-polyglot.vercel.app/) for:
+
 - Getting started guides
 - Configuration reference
 - Language handler setup

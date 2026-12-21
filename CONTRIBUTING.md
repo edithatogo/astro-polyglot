@@ -42,16 +42,15 @@ pnpm lint
 
 ### Available Scripts
 
-| Script          | Description                                  |
-|-----------------|----------------------------------------------|
-| `pnpm build`    | Build all packages using tsup                |
-| `pnpm dev`      | Watch mode for development                   |
-| `pnpm test`     | Run Vitest test suite                        |
-| `pnpm lint`     | Run ESLint with zero-warnings policy         |
-| `pnpm format`   | Format code with Prettier                    |
-| `pnpm typecheck`| Run TypeScript type checking                 |
-| `pnpm clean`    | Remove dist/ and build artifacts             |
-
+| Script           | Description                          |
+| ---------------- | ------------------------------------ |
+| `pnpm build`     | Build all packages using tsup        |
+| `pnpm dev`       | Watch mode for development           |
+| `pnpm test`      | Run Vitest test suite                |
+| `pnpm lint`      | Run ESLint with zero-warnings policy |
+| `pnpm format`    | Format code with Prettier            |
+| `pnpm typecheck` | Run TypeScript type checking         |
+| `pnpm clean`     | Remove dist/ and build artifacts     |
 
 ## Project Structure
 
@@ -84,7 +83,6 @@ astro-polyglot/
 └── renovate.json                # Renovate dependency bot config
 ```
 
-
 ## Adding a New Language Handler
 
 Adding support for a new programming language involves these steps:
@@ -93,7 +91,7 @@ Adding support for a new programming language involves these steps:
 
 Each handler must implement the `Handler` interface defined in [`packages/astro-polyglot/core/handler.ts`](packages/astro-polyglot/core/handler.ts):
 
-```typescript
+````typescript
 interface Handler {
   /** Language identifier (must match the Language union type) */
   name: Language;
@@ -116,7 +114,7 @@ interface Handler {
      | 'csharp'
      | 'go'
      | 'your-language'; // ← Add yours here
-   ```
+````
 
 2. Add the configuration type to the `PolyglotConfig` interface in `packages/astro-polyglot/core/router.ts`:
 
@@ -132,7 +130,7 @@ interface Handler {
 
 Create a new file in `packages/astro-polyglot/handlers/` named `<language>.ts`:
 
-```typescript
+````typescript
 // packages/astro-polyglot/handlers/your-language.ts
 
 import type { Handler, HandlerOptions, MDXOutput, ValidationResult } from '../core/handler';
@@ -169,7 +167,7 @@ function getHandlerMap(): Partial<Record<Language, Handler>> {
     'your-language': lazyHandler('your-language'),
   };
 }
-```
+````
 
 ### 5. Handle Optional Dependencies
 
@@ -177,7 +175,7 @@ If your handler requires heavyweight npm packages (e.g., a language parser or SD
 
 ```typescript
 async function generate(options: YourLanguageOptions): Promise<MDXOutput[]> {
-  const heavyParser = await import('heavy-parser-package');
+  const heavyParser = await import("heavy-parser-package");
   // Use heavyParser here
 }
 ```
@@ -195,14 +193,14 @@ See [Testing Requirements](#testing-requirements) below.
 - Add a usage example to the Starlight docs site (`docs/astro-site/`)
 - Update any relevant configuration reference pages
 
-
-    // Check that source files exist
-    return { valid: true, errors: [] };
+  // Check that source files exist
+  return { valid: true, errors: [] };
   },
-};
+  };
 
 export default handler;
-```
+
+````
 
 ### Handler Lifecycle
 
@@ -229,7 +227,7 @@ pnpm --filter astro-polyglot register:handler <language>
 
 # Generate conformance test only
 pnpm --filter astro-polyglot generate:conformance <language>
-```
+````
 
 ### Maturity Badges
 
@@ -239,26 +237,26 @@ Run the badge generator to create maturity badges for all handlers:
 pnpm --filter astro-polyglot badges:maturity
 ```
 
+*/
 
-   */
 ## Handler Contract
 
 ### Input: `HandlerOptions`
 
-| Field        | Type      | Required | Description                                           |
-|--------------|-----------|----------|-------------------------------------------------------|
-| `output`     | `string`  | Yes      | Output subdirectory under `src/content/docs/`         |
-| `pagination` | `boolean` | No       | Include pagination links between pages                |
-| `watch`      | `boolean` | No       | Watch source files for changes (dev mode)             |
-| `[key]`      | `unknown` | No       | Language-specific additional options                  |
+| Field        | Type      | Required | Description                                   |
+| ------------ | --------- | -------- | --------------------------------------------- |
+| `output`     | `string`  | Yes      | Output subdirectory under `src/content/docs/` |
+| `pagination` | `boolean` | No       | Include pagination links between pages        |
+| `watch`      | `boolean` | No       | Watch source files for changes (dev mode)     |
+| `[key]`      | `unknown` | No       | Language-specific additional options          |
 
 ### Output: `MDXOutput`
 
-| Field          | Type                      | Description                                |
-|----------------|---------------------------|--------------------------------------------|
-| `content`      | `string`                  | Raw MDX content (frontmatter + body)       |
-| `frontmatter`  | `Record<string, unknown>` | Parsed frontmatter metadata                |
-| `outputPath`   | `string`                  | Relative output path, e.g. `api/python/io.mdx` |
+| Field         | Type                      | Description                                    |
+| ------------- | ------------------------- | ---------------------------------------------- |
+| `content`     | `string`                  | Raw MDX content (frontmatter + body)           |
+| `frontmatter` | `Record<string, unknown>` | Parsed frontmatter metadata                    |
+| `outputPath`  | `string`                  | Relative output path, e.g. `api/python/io.mdx` |
 
 ### Output: Shared AST (for `transformToMDX`)
 
@@ -275,6 +273,7 @@ interface ASTModule {
 ```
 
 This is the **recommended approach** — it ensures consistent output formatting, sidebar generation, and frontmatter across all languages. Handlers that cannot use the shared pipeline must return raw `MDXOutput[]` directly.
+
 ## Testing Requirements
 
 ### Unit Tests
@@ -303,7 +302,6 @@ This is the **recommended approach** — it ensures consistent output formatting
 ### Test Fixtures
 
 Place test fixtures (sample source code, mock configurations) in `packages/astro-polyglot/tests/fixtures/`.
-
 
 ### Test Fixtures
 
@@ -345,28 +343,27 @@ When adding a new language handler:
 
 #### Supported Standard Variants by Handler
 
-| Handler | Standard(s) | Fixture Path | Risk |
-|---------|-------------|-------------|------|
-| Python | Google-style, NumPy-style, Sphinx reST | `fixtures/python/` | Medium |
-| TypeScript | JSDoc | `fixtures/typescript/` | Low |
-| Rust | Rustdoc CommonMark | `fixtures/rust/` | Low |
-| Go | Go comments | `fixtures/go/` | Low |
-| Java | Javadoc | `fixtures/java/` | Low |
-| Kotlin | KDoc | `fixtures/kotlin/` | Low |
-| C# | .NET XML | `fixtures/csharp/` | Low |
-| Swift | DocC | `fixtures/swift/` | Low |
-| Julia | Base.Docs | `fixtures/julia/` | Medium |
-| R | roxygen2 | `fixtures/r/` | Low |
-| Scala | Scaladoc | `fixtures/scala/` | Low |
-| Ruby | YARD | `fixtures/ruby/` | Low |
-| Dart | dartdoc | `fixtures/dart/` | Low |
-| PHP | PHPDoc | `fixtures/php/` | Low |
-| Elixir | ExDoc | `fixtures/elixir/` | Low |
-| Stata | .sthlp custom | `fixtures/stata/` | High |
-| SAS | Macro comments | `fixtures/sas/` | High |
+| Handler    | Standard(s)                            | Fixture Path           | Risk   |
+| ---------- | -------------------------------------- | ---------------------- | ------ |
+| Python     | Google-style, NumPy-style, Sphinx reST | `fixtures/python/`     | Medium |
+| TypeScript | JSDoc                                  | `fixtures/typescript/` | Low    |
+| Rust       | Rustdoc CommonMark                     | `fixtures/rust/`       | Low    |
+| Go         | Go comments                            | `fixtures/go/`         | Low    |
+| Java       | Javadoc                                | `fixtures/java/`       | Low    |
+| Kotlin     | KDoc                                   | `fixtures/kotlin/`     | Low    |
+| C#         | .NET XML                               | `fixtures/csharp/`     | Low    |
+| Swift      | DocC                                   | `fixtures/swift/`      | Low    |
+| Julia      | Base.Docs                              | `fixtures/julia/`      | Medium |
+| R          | roxygen2                               | `fixtures/r/`          | Low    |
+| Scala      | Scaladoc                               | `fixtures/scala/`      | Low    |
+| Ruby       | YARD                                   | `fixtures/ruby/`       | Low    |
+| Dart       | dartdoc                                | `fixtures/dart/`       | Low    |
+| PHP        | PHPDoc                                 | `fixtures/php/`        | Low    |
+| Elixir     | ExDoc                                  | `fixtures/elixir/`     | Low    |
+| Stata      | .sthlp custom                          | `fixtures/stata/`      | High   |
+| SAS        | Macro comments                         | `fixtures/sas/`        | High   |
 
 > **Note:** Tests automatically skip when the handler's CLI toolchain is not installed on the host. This allows CI to pass even without every language runtime, while still validating fixture structure and handler exports.
-
 
 ## Pull Request Process
 
@@ -408,18 +405,18 @@ When adding a new language handler:
 
 8. **Merge**: Once approved, a maintainer will merge your PR. The changeset will trigger a release PR.
 
+generate(options: HandlerOptions): Promise<MDXOutput[]>;
 
-  generate(options: HandlerOptions): Promise<MDXOutput[]>;
+/**
 
-  /**
-   * Optional pre-flight validation to check that the handler's
-   * runtime environment is available.
-   * @param sourcePath - Path to the source code or project root
-   * @returns Validation result indicating any issues
-   */
+- Optional pre-flight validation to check that the handler's
+- runtime environment is available.
+- @param sourcePath - Path to the source code or project root
+- @returns Validation result indicating any issues
+  */
   validate?(sourcePath: string): Promise<ValidationResult>;
-}
-```
+  }
+````
 
 
 ## Code Style
@@ -431,7 +428,7 @@ When adding a new language handler:
 
   ```typescript
   import { type Handler, type HandlerOptions, type MDXOutput } from '../core/handler';
-  ```
+````
 
 - **Naming**: camelCase for variables/functions, PascalCase for types/interfaces, kebab-case for files
 
