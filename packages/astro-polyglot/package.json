@@ -17,7 +17,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "tsup index.ts --format esm,cjs --dts --clean --shims --define.import.meta.dirname=__dirname $(node scripts/inject-version.mjs)",
+    "build": "tsup index.ts --format esm,cjs --clean --shims --define.import.meta.dirname=__dirname $(node scripts/inject-version.mjs) && tsc --emitDeclarationOnly",
     "dev": "tsup index.ts --format esm,cjs --dts --watch --shims --define.import.meta.dirname=__dirname $(node scripts/inject-version.mjs)",
     "test": "vitest run",
     "test:conformance": "vitest run tests/conformance.test.ts --reporter=verbose",
@@ -55,7 +55,7 @@
     "@stryker-mutator/core": "catalog:",
     "@stryker-mutator/vitest-runner": "catalog:",
     "@types/node": "catalog:",
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "5.1.2",
     "fast-check": "catalog:",
     "size-limit": "catalog:",
     "tsup": "catalog:",
