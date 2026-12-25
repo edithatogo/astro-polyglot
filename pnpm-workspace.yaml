@@ -7,6 +7,10 @@ allowBuilds:
   esbuild: true
   sharp: true
 
+# Keep PostCSS on the newer already-resolved release across the workspace.
+overrides:
+  postcss: "8.5.35"
+
 catalog:
   typescript: "^7.0.0"
   vitest: "^5.0.0"
