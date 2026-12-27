@@ -185,7 +185,7 @@ function renderYAMLValue(value: unknown, indent = 0): string {
     if (value.includes('"') || value.includes("\n")) {
       return `|-\n${" ".repeat(indent)}${value}`;
     }
-    return `"${value.replace(/"/g, '\\"')}"`;
+    return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
   }
   if (Array.isArray(value)) {
     return value.map((v) => `\n${" ".repeat(indent)}- ${renderYAMLValue(v, indent + 2)}`).join("");

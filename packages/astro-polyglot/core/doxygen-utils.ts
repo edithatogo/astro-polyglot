@@ -162,7 +162,13 @@ function extractAllTags(xml: string, tag: string): string[] {
 }
 
 function stripXml(xml: string): string {
-  return xml.replace(/<[^>]+>/g, "").trim();
+  let prev: string;
+  let result = xml;
+  do {
+    prev = result;
+    result = result.replace(/<[^>]+>/g, "");
+  } while (result !== prev);
+  return result.trim();
 }
 
 /**

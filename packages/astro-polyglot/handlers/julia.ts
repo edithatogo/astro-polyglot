@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { type ASTModule, transformToMDX } from "../core/mdx-generator";
@@ -63,8 +63,7 @@ function extractWithJulia(entryPoints: string[]): JuliaExtractOutput {
 
   // Julia needs to load modules first, then run the extraction
   // We pass module names as arguments and rely on `using ModuleName` inside the script
-  const args = ["julia", scriptPath, ...entryPoints];
-  const result = execSync(args.join(" "), {
+  const result = execFileSync("julia", [scriptPath, ...entryPoints], {
     encoding: "utf-8",
     maxBuffer: 10 * 1024 * 1024, // 10MB
     timeout: 120_000,
