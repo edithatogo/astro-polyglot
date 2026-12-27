@@ -10,6 +10,12 @@ allowBuilds:
 # Keep PostCSS on the newer already-resolved release across the workspace.
 overrides:
   postcss: "8.5.35"
+  astro: ">=7.4.7"
+  css-what: ">=8.1.0"
+  domutils: ">=4.1.0"
+  minimatch: ">=11.0.8"
+  parse5: ">=8.1.1"
+  qs: ">=6.16.1"
 
 catalog:
   typescript: "^7.0.0"
