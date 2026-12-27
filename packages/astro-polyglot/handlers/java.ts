@@ -71,12 +71,26 @@ export const javaHandler: Handler = {
 
   async validate(_sourcePath) {
     try {
-      execSync("javadoc --version", { encoding: "utf-8", stdio: "pipe" });
-      return { valid: true, errors: [] };
+      execFileSync("javadoc", ["--version"], { encoding: "utf-8", stdio: "pipe" });
     } catch {
       return {
         valid: false,
         errors: ["javadoc not found. Ensure a JDK is installed and javadoc is on your PATH."],
+      };
+    }
+    try {
+      const help = execFileSync("javadoc", ["--help"], { encoding: "utf-8", stdio: "pipe" });
+      if (!help.includes("-json")) {
+        return {
+          valid: false,
+          errors: ["javadoc does not support the -json flag required by the Java handler."],
+        };
+      }
+      return { valid: true, errors: [] };
+    } catch {
+      return {
+        valid: false,
+        errors: ["Unable to inspect javadoc capabilities for -json support."],
       };
     }
   },
