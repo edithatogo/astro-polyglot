@@ -2,7 +2,7 @@
   "name": "astro-polyglot-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "Monorepo for astro-polyglot — multi-language documentation plugin for Astro/Starlight",
+  "description": "Monorepo for astro-polyglot \u2014 multi-language documentation plugin for Astro/Starlight",
   "type": "module",
   "engines": {
     "node": ">=22.12.0",
