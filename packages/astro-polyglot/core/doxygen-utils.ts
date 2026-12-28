@@ -147,18 +147,17 @@ export async function runDoxygen(config: DoxygenConfig): Promise<string | null> 
 // ─── XML Parsing Utilities ──────────────────────────────────────────────────
 
 function extractTagContent(xml: string, tag: string): string | undefined {
-  const match = xml.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`));
+  const match = xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`));
   return match?.[1]?.trim() || undefined;
 }
 
 function extractAllTags(xml: string, tag: string): string[] {
-  const results: string[] = [];
-  const regex = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, "g");
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(xml)) !== null) {
-    results.push(match[1]!.trim());
-  }
-  return results;
+  // Retain opening attributes so a nested parameter list cannot supply the member kind.
+  return xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>[\\s\\S]*?<\\/${tag}>`, "g")) ?? [];
+}
+
+function tagKind(element: string): string | undefined {
+  return /^<[^>]*?\skind\s*=\s*"([^"]+)"/.exec(element)?.[1];
 }
 
 function stripXml(xml: string): string {
@@ -210,12 +209,12 @@ export function parseCompoundXml(xmlContent: string): DoxygenCompound {
   const sectionDefs = extractAllTags(xmlContent, "sectiondef");
 
   for (const sectionDef of sectionDefs) {
-    const sectionKind = sectionDef.match(/kind\s*=\s*"([^"]+)"/)?.[1] ?? "public-func";
+    const sectionKind = tagKind(sectionDef) ?? "public-func";
     const members: DoxygenMember[] = [];
     const memberDefs = extractAllTags(sectionDef, "memberdef");
 
     for (const memberDef of memberDefs) {
-      const memberKind = memberDef.match(/kind\s*=\s*"([^"]+)"/)?.[1] ?? "function";
+      const memberKind = tagKind(memberDef) ?? "function";
       const memberName = extractTagContent(memberDef, "name") ?? "unknown";
       const memberBrief = stripXml(extractTagContent(memberDef, "briefdescription") ?? "");
       const memberDetailedRaw = extractTagContent(memberDef, "detaileddescription") ?? "";

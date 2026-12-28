@@ -103,7 +103,12 @@ export function polyglotLoader(options: PolyglotLoaderOptions): Loader {
 
         context.watcher.add(watchPaths);
         context.watcher.on("change", (changedPath) => {
-          if (watchPaths.some((wp) => changedPath.startsWith(wp))) {
+          if (
+            watchPaths.some((wp) => {
+              const relative = path.relative(wp, changedPath);
+              return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+            })
+          ) {
             logger.info(`[polyglot-loader] File changed: ${changedPath}. Reloading...`);
             const ctxAny = context as any;
             if (typeof ctxAny.refresh === "function") {
