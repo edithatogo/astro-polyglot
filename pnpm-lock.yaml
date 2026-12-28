@@ -239,6 +239,9 @@ importers:
       '@biomejs/biome':
         specifier: 'catalog:'
         version: 2.6.12
+      '@changesets/cli':
+        specifier: 'catalog:'
+        version: 3.2.0
       '@size-limit/file':
         specifier: ^14.0.0
         version: 14.3.0(size-limit@14.3.0)
