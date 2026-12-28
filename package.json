@@ -2,13 +2,13 @@
   "name": "astro-polyglot-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "Monorepo for astro-polyglot — multi-language documentation plugin for Astro/Starlight",
+  "description": "Monorepo for astro-polyglot \u2014 multi-language documentation plugin for Astro/Starlight",
   "type": "module",
   "engines": {
     "node": ">=22.12.0",
     "pnpm": ">=10.32.1"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "pnpm --filter astro-polyglot build",
     "dev": "pnpm --filter astro-polyglot dev",
@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@changesets/cli": "catalog:",
     "@size-limit/file": "^14.0.0",
     "typescript": "catalog:"
   }

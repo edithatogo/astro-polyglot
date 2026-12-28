@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { type ASTModule, transformToMDX } from "../core/mdx-generator";
@@ -192,12 +192,15 @@ function extractWithRustDoc(cratePath: string): ASTModule[] {
   const resolvedPath = path.resolve(cratePath);
 
   // Run cargo +nightly rustdoc to produce JSON output
-  const cmd = `cargo +nightly rustdoc --output-format json --manifest-path "${resolvedPath}/Cargo.toml" 2>/dev/null`;
-  execSync(cmd, {
-    encoding: "utf-8",
-    stdio: "pipe",
-    timeout: 120_000,
-  });
+  execFileSync(
+    "cargo",
+    ["+nightly", "rustdoc", "--output-format", "json", "--manifest-path", path.join(resolvedPath, "Cargo.toml")],
+    {
+      encoding: "utf-8",
+      stdio: "pipe",
+      timeout: 120_000,
+    },
+  );
 
   // Determine the target directory for the JSON output
   const crateName = path.basename(resolvedPath);

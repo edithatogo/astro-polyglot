@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -71,12 +71,26 @@ export const javaHandler: Handler = {
 
   async validate(_sourcePath) {
     try {
-      execSync("javadoc --version", { encoding: "utf-8", stdio: "pipe" });
-      return { valid: true, errors: [] };
+      execFileSync("javadoc", ["--version"], { encoding: "utf-8", stdio: "pipe" });
     } catch {
       return {
         valid: false,
         errors: ["javadoc not found. Ensure a JDK is installed and javadoc is on your PATH."],
+      };
+    }
+    try {
+      const help = execFileSync("javadoc", ["--help"], { encoding: "utf-8", stdio: "pipe" });
+      if (!help.includes("-json")) {
+        return {
+          valid: false,
+          errors: ["javadoc does not support the -json flag required by the Java handler."],
+        };
+      }
+      return { valid: true, errors: [] };
+    } catch {
+      return {
+        valid: false,
+        errors: ["Unable to inspect javadoc capabilities for -json support."],
       };
     }
   },
@@ -92,10 +106,10 @@ function extractWithJavadoc(entryPoints: string[], classpath?: string): ASTModul
 
   try {
     // Build the javadoc command
-    const cmdParts = ["javadoc", "-Xdoclint:none", "-json", "-d", tmpDir];
+    const javadocArgs = ["-Xdoclint:none", "-json", "-d", tmpDir];
 
     if (classpath) {
-      cmdParts.push("-classpath", classpath);
+      javadocArgs.push("-classpath", classpath);
     }
 
     // Resolve source paths: if an entry point is a directory containing .java files,
@@ -103,15 +117,14 @@ function extractWithJavadoc(entryPoints: string[], classpath?: string): ASTModul
     for (const entry of entryPoints) {
       const resolved = path.resolve(entry);
       if (existsSync(resolved)) {
-        cmdParts.push(resolved);
+        javadocArgs.push(resolved);
       } else {
         // Treat as a package name — javadoc will resolve it
-        cmdParts.push(entry);
+        javadocArgs.push(entry);
       }
     }
 
-    const cmd = cmdParts.join(" ");
-    execSync(cmd, {
+    execFileSync("javadoc", javadocArgs, {
       encoding: "utf-8",
       stdio: "pipe",
       maxBuffer: 10 * 1024 * 1024,

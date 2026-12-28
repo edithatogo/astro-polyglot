@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { type ASTModule, transformToMDX } from "../core/mdx-generator";
@@ -61,8 +61,7 @@ function extractWithRScript(entryPoints: string[]): RExtractOutput {
     throw new Error(`R extraction script not found at ${scriptPath}`);
   }
 
-  const args = ["Rscript", scriptPath, ...entryPoints];
-  const result = execSync(args.join(" "), {
+  const result = execFileSync("Rscript", [scriptPath, ...entryPoints], {
     encoding: "utf-8",
     maxBuffer: 10 * 1024 * 1024, // 10MB
     timeout: 120_000,

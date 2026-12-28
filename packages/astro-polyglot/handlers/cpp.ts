@@ -240,11 +240,18 @@ function parseDoxygenXmlRaw(xmlContent: string): DoxygenCompound | null {
 /**
  * Extracts text content from a <para>...</para> block, stripping HTML tags.
  */
+function stripTags(value: string): string {
+  let prev: string;
+  let result = value;
+  do {
+    prev = result;
+    result = result.replace(/<[^>]*>/g, "");
+  } while (result !== prev);
+  return result;
+}
+
 function extractParaText(paraContent: string): string | undefined {
-  const cleaned = paraContent
-    .replace(/<[^>]*>/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  const cleaned = stripTags(paraContent).replace(/\s+/g, " ").trim();
   return cleaned || undefined;
 }
 
@@ -277,7 +284,7 @@ function parseMemberDefs(sectionBody: string): DoxygenMember[] {
 
     const typeMatch = body.match(/<type>([\s\S]*?)<\/type>/);
     const typeVal = typeMatch ? typeMatch[1] : undefined;
-    const type = typeVal ? typeVal.replace(/<[^>]*>/g, "").trim() : undefined;
+    const type = typeVal ? stripTags(typeVal).trim() : undefined;
 
     const briefMatch = body.match(/<briefdescription>([\s\S]*?)<\/briefdescription>/);
     const briefVal = briefMatch ? briefMatch[1] : undefined;
@@ -300,10 +307,8 @@ function parseMemberDefs(sectionBody: string): DoxygenMember[] {
       const pBody = paramMatch[1];
       if (!pBody) continue;
       const pName = pBody.match(/<declname>([^<]*)<\/declname>/)?.[1]?.trim();
-      const pType = pBody
-        .match(/<type>([\s\S]*?)<\/type>/)?.[1]
-        ?.replace(/<[^>]*>/g, "")
-        .trim();
+      const rawType = pBody.match(/<type>([\s\S]*?)<\/type>/)?.[1];
+      const pType = rawType ? stripTags(rawType).trim() : undefined;
       const pDefval = pBody.match(/<defval>([^<]*)<\/defval>/)?.[1]?.trim();
       const pBrief = extractParaText(pBody.match(/<briefdescription>([\s\S]*?)<\/briefdescription>/)?.[1] ?? "");
       params.push({ name: pName, type: pType, defval: pDefval, briefdescription: pBrief });
