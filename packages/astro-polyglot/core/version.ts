@@ -13,6 +13,8 @@
  * @module core/version
  */
 
+import { createRequire } from "node:module";
+
 declare const POLYGLOT_VERSION: string | undefined;
 
 /**
@@ -26,19 +28,9 @@ declare const POLYGLOT_VERSION: string | undefined;
 export const VERSION: string =
   typeof POLYGLOT_VERSION !== "undefined" && POLYGLOT_VERSION ? POLYGLOT_VERSION : readVersionFallback();
 
-/**
- * Resolve the version from `package.json` at module-evaluation time.
- * Kept lazy-ish via an IIFE so the `fs` import is only touched in the
- * fallback path (production bundles never reach here because the define
- * short-circuits the ternary above).
- */
+// Only read package metadata when the bundle has no injected version.
 function readVersionFallback(): string {
   try {
-    // Lazy require to avoid bundler pulling in node:fs for the define path.
-    // The path is resolved relative to this source file → ../package.json
-    const { createRequire } = require("node:module") as {
-      createRequire: (filename: string) => NodeRequire;
-    };
     const requireFromHere = createRequire(import.meta.url);
     const pkg = requireFromHere("../package.json") as { version?: string };
     return pkg.version ?? "0.0.0-dev";

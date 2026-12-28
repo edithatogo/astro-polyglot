@@ -168,6 +168,7 @@ export function extractCommentBlocks(source: string, config: LanguageConfig): Co
             .slice(0, endIdx - blockMatch.blockStart!.length)
             .trim(),
           line: startLine,
+          target: lines[i + 1],
         });
         i++;
         continue;
@@ -186,7 +187,7 @@ export function extractCommentBlocks(source: string, config: LanguageConfig): Co
         i++;
       }
       const text = stripCommentDecoration(collected.join("\n"), blockMatch);
-      blocks.push({ text, line: startLine });
+      blocks.push({ text, line: startLine, target: lines[i] });
       if (!closed) break;
       continue;
     }
@@ -205,7 +206,7 @@ export function extractCommentBlocks(source: string, config: LanguageConfig): Co
           break;
         }
       }
-      blocks.push({ text: collected.join("\n").trim(), line: startLine });
+      blocks.push({ text: collected.join("\n").trim(), line: startLine, target: lines[i] });
       continue;
     }
 
@@ -287,20 +288,21 @@ function detectTargetLine(nextLine: string): { name: string; kind: "function" | 
  */
 export function naturalDocsToAST(source: string, config: LanguageConfig, fileName?: string): ASTModule[] {
   const blocks = extractCommentBlocks(source, config);
-  const lines = source.split(/\r?\n/);
 
   const functions: ASTFunction[] = [];
   const classes: ASTClass[] = [];
 
   for (const block of blocks) {
     const parsed = parseDocBlock(block.text);
-    const targetLine = lines[block.line] ?? "";
-    const target = detectTargetLine(targetLine);
+    const target = detectTargetLine(block.target ?? "");
 
     const docstring = [parsed.summary, parsed.description].filter(Boolean).join("\n\n") || undefined;
     const params = parsed.tags
       .filter((t) => t.name === "param")
-      .map((t) => ({ name: t.value?.split("\\s")[0] ?? "param", description: t.body ?? t.value }));
+      .map((tag) => {
+        const [name = "param", ...description] = tag.value?.split(/\s+/) ?? [];
+        return { name, description: tag.body ?? (description.join(" ") || undefined) };
+      });
     const returnType = parsed.tags.find((t) => t.name === "returns")?.value;
 
     if (target?.kind === "class") {
