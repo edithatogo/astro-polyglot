@@ -1,6 +1,6 @@
 {
   "name": "astro-polyglot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Astro/Starlight integration to generate documentation from any programming language using its native toolchain.",
   "author": "Dylan A Mordaunt <dylan@mordaunt.dev>",
