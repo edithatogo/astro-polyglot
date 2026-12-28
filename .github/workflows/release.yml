@@ -3,6 +3,11 @@ name: Release
 on:
   push:
     branches: [main]
+    # Maintenance-only changes do not need to publish a package.
+    paths-ignore:
+      - .github/workflows/merge-conflict-reconcile.yml
+      - .github/workflows/local-agent-maintenance.yml
+      - .github/workflows/release.yml
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
